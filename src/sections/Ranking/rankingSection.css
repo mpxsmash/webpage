@@ -1,0 +1,165 @@
+/* Estilos de la sección Ranking. Los generales están en src/styles.css. */
+
+.ranking-menu,
+.ranking-view {
+  background: var(--panel);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.choice {
+  border: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+}
+
+.choice__legend {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-sub);
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  color: var(--green);
+}
+
+.choice__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.choice__option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 1rem;
+  background: var(--black);
+  color: var(--white);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-block);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.choice__option:hover {
+  border-color: var(--green);
+}
+
+.choice__option[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--black);
+}
+
+.choice__hint {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.ranking-view__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ranking-view__game {
+  margin: 0;
+  font-family: var(--font-sub);
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.ranking-view__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.table-box {
+  overflow-x: auto;
+}
+
+.ranking-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.4rem;
+  font-family: var(--font-block);
+}
+
+.ranking-table th {
+  padding: 0.5rem 1rem;
+  text-align: left;
+  font-family: var(--font-sub);
+  font-weight: 400;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.ranking-table td {
+  padding: 0.75rem 1rem;
+  background: var(--black);
+  border-block: 1px solid var(--line);
+}
+
+.ranking-table td:first-child {
+  border-left: 1px solid var(--line);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.ranking-table td:last-child {
+  border-right: 1px solid var(--line);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.ranking-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-table .rank {
+  width: 5rem;
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  color: var(--green);
+}
+
+.ranking-table .player {
+  font-size: 1.05rem;
+}
+
+.ranking-table .points span,
+.ranking-table .points {
+  color: var(--yellow);
+}
+
+.ranking-table tr.top td {
+  border-color: var(--green);
+}
+
+.ranking-table tr.top-1 .rank {
+  font-size: 1.8rem;
+}
+
+@media (max-width: 560px) {
+  .ranking-table td,
+  .ranking-table th {
+    padding-inline: 0.5rem;
+  }
+
+  .ranking-table .rank {
+    width: 3.5rem;
+  }
+}

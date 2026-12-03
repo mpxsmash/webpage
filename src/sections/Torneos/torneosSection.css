@@ -1,0 +1,212 @@
+/* Estilos de la sección Torneos. Los generales están en src/styles.css. */
+
+.season-row + .season-row {
+  margin-top: 3.5rem;
+}
+
+.season-row__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.season-row__title {
+  margin: 0;
+  font-family: var(--font-sub);
+  font-weight: 400;
+  font-size: 2.5rem;
+  letter-spacing: 0.03em;
+}
+
+.status-pill {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--font-block);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  background: var(--panel-2);
+  color: var(--muted);
+}
+
+.status-pill--en-progreso {
+  background: var(--green);
+  color: var(--black);
+}
+
+.tournament-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1.25rem;
+}
+
+.tournament-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 150ms ease;
+}
+
+.tournament-card:hover {
+  transform: translateY(-4px);
+}
+
+.tournament-card--skeleton {
+  min-height: 420px;
+  border-color: var(--line);
+  background: linear-gradient(100deg, var(--panel) 30%, var(--panel-2) 50%, var(--panel) 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+
+.tournament-card__flyer {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  background: #f4f4f4; /* mismo fondo que el JPEG del logo de Dageki */
+}
+
+.tournament-card__flyer {
+  overflow: hidden;
+}
+
+.tournament-card__flyer img {
+  width: 100%;
+  height: 100%;
+}
+
+.tournament-card__backdrop {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  filter: blur(16px) brightness(0.55);
+  transform: scale(1.15);
+}
+
+.tournament-card__image {
+  position: relative;
+  object-fit: contain;
+  transition: transform 200ms ease;
+}
+
+.tournament-card:hover .tournament-card__image {
+  transform: scale(1.03);
+}
+
+.tournament-card__flyer img.tournament-card__placeholder {
+  object-fit: contain;
+  padding: 1.5rem;
+}
+
+.tournament-card__number {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  background: var(--black);
+  color: var(--green);
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  border-radius: 4px;
+}
+
+.tournament-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  flex: 1;
+}
+
+.tournament-card__name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.tournament-card__venue {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.tournament-card__venue:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+.tournament-card__footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Barra de fecha: día de la semana y mes en blanco, número grande en verde. */
+.date-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--black);
+  border: 2px solid var(--green);
+  border-radius: 4px;
+  font-family: var(--font-title);
+  text-transform: uppercase;
+}
+
+.date-bar__day {
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--green);
+}
+
+.date-bar__words {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.95rem;
+  line-height: 1.15;
+}
+
+.date-bar--empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Etiqueta tipo "tabla de precios": texto blanco + caja amarilla. */
+.price-tag {
+  display: inline-flex;
+  align-items: stretch;
+  font-family: var(--font-block);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  border: 2px solid var(--green);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.price-tag__label {
+  padding: 0.2rem 0.45rem;
+}
+
+.price-tag__value {
+  padding: 0.2rem 0.5rem;
+  background: var(--yellow);
+  color: var(--black);
+}
